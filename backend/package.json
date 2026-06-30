@@ -1,0 +1,32 @@
+{
+  "name": "hairreturn-backend",
+  "version": "1.0.0",
+  "description": "Hair Return Naturals - PostgreSQL (Neon) Backend",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node utils/migrate.js",
+    "import-data": "node utils/importJsonData.js",
+    "seed": "node utils/seed.js",
+    "reset-data": "node utils/resetData.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.0",
+    "pg": "^8.22.0",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

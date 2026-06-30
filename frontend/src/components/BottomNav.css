@@ -1,0 +1,66 @@
+/* ── Bottom Navigation (mobile only) ────────────────────────────────── */
+.bottom-nav {
+  display: none; /* shown only on mobile via media query below */
+}
+
+@media (max-width: 900px) {
+  .bottom-nav {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    height: var(--bottom-nav-h, 64px);
+    background: var(--surface, #fff);
+    border-top: 1px solid var(--border, #e5e0d5);
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .bottom-nav-item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--text-muted, #8a8275);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-align: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 0;
+    padding: 6px 2px;
+  }
+
+  .bottom-nav-emoji {
+    font-size: 1.35rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+
+  .bottom-nav-label {
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .bottom-nav-item:active .bottom-nav-emoji,
+  .bottom-nav-item.active .bottom-nav-emoji {
+    transform: scale(1.15);
+  }
+
+  .bottom-nav-item.active {
+    color: var(--forest, #1B3A2D);
+  }
+
+  .bottom-nav-item.active .bottom-nav-label {
+    font-weight: 700;
+  }
+}

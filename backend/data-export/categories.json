@@ -1,0 +1,7 @@
+[
+  { "_id": "cat-oil",   "value": "oil",   "label": "Hair Oils",  "image": null, "createdAt": "2026-06-30T00:00:00.000Z", "updatedAt": "2026-06-30T00:00:00.000Z" },
+  { "_id": "cat-serum", "value": "serum", "label": "Serums",     "image": null, "createdAt": "2026-06-30T00:00:00.000Z", "updatedAt": "2026-06-30T00:00:00.000Z" },
+  { "_id": "cat-mask",  "value": "mask",  "label": "Hair Masks", "image": null, "createdAt": "2026-06-30T00:00:00.000Z", "updatedAt": "2026-06-30T00:00:00.000Z" },
+  { "_id": "cat-wash",  "value": "wash",  "label": "Hair Wash",  "image": null, "createdAt": "2026-06-30T00:00:00.000Z", "updatedAt": "2026-06-30T00:00:00.000Z" },
+  { "_id": "cat-accessories", "value": "accessories", "label": "Gift Sets & Tools", "image": null, "createdAt": "2026-06-30T00:00:00.000Z", "updatedAt": "2026-06-30T00:00:00.000Z" }
+]

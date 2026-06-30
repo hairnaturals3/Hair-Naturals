@@ -1,0 +1,138 @@
+.checkout-page { padding: 40px 0 80px; }
+.checkout-page h1 { font-family: var(--serif); font-size: 2rem; margin-bottom: 32px; color: var(--forest-dark); }
+
+/* Step indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 0;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.step:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin: 0 8px;
+}
+.step.done:not(:last-child)::after { background: var(--forest); }
+
+.step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: var(--cream);
+  border: 2px solid var(--border);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.step.active .step-num { background: var(--forest); border-color: var(--forest); color: #fff; }
+.step.done .step-num { background: var(--success); border-color: var(--success); color: #fff; }
+.step span:last-child { font-size: 0.8125rem; font-weight: 500; color: var(--text-muted); }
+.step.active span:last-child { color: var(--text); font-weight: 600; }
+
+/* Layout */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  align-items: start;
+}
+
+.checkout-card { }
+.checkout-card h2 { font-family: var(--serif); font-size: 1.35rem; margin-bottom: 24px; color: var(--text); }
+
+/* Payment options */
+.payment-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.payment-option:hover { border-color: var(--sage); background: var(--ivory); }
+.payment-option.selected { border-color: var(--forest); background: rgba(27,58,45,0.04); }
+.payment-option input { display: none; }
+.p-icon { font-size: 1.5rem; }
+.payment-option > div strong { display: block; font-size: 0.9375rem; color: var(--text); margin-bottom: 2px; }
+.payment-option > div p { font-size: 0.8125rem; color: var(--text-muted); margin: 0; }
+
+/* Review */
+.review-addr {
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.review-addr h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; }
+.review-addr p { font-size: 0.9rem; color: var(--text); line-height: 1.6; }
+.edit-link {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-size: 0.8125rem;
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.review-items { margin-bottom: 8px; }
+.review-item-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.review-item-row:last-child { border-bottom: none; }
+
+/* Summary sidebar */
+.checkout-summary { position: sticky; top: 100px; }
+.checkout-summary h3 { font-family: var(--serif); font-size: 1.25rem; margin-bottom: 20px; }
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.summary-line.total {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: none;
+  padding-top: 14px;
+}
+.summary-line.total strong { color: var(--forest); font-size: 1.125rem; }
+.summary-divider { border: none; border-top: 2px solid var(--text); margin: 4px 0; }
+.payment-badge {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--cream);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 860px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+}

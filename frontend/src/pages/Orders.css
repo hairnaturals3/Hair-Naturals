@@ -1,0 +1,100 @@
+.orders-page { padding: 40px 0 80px; }
+.orders-page h1 { font-family: var(--serif); font-size: 2rem; margin-bottom: 36px; color: var(--forest-dark); }
+
+.orders-list { display: flex; flex-direction: column; gap: 20px; }
+
+.order-card { transition: box-shadow var(--transition); }
+.order-card:hover { box-shadow: var(--shadow-md); }
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.order-id { font-weight: 700; font-size: 0.9375rem; color: var(--text); font-family: monospace; margin-bottom: 4px; }
+.order-date { font-size: 0.8125rem; color: var(--text-muted); }
+.order-total { font-size: 1.0625rem; font-weight: 700; color: var(--forest); margin-top: 6px; }
+
+/* Progress */
+.order-progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 70px;
+  text-align: center;
+}
+.progress-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 2px solid var(--border);
+  transition: all var(--transition);
+}
+.progress-step.done .progress-dot { background: var(--success); border-color: var(--success); }
+.progress-step.active .progress-dot {
+  background: var(--forest);
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(27,58,45,0.15);
+}
+.progress-step span { font-size: 0.6875rem; font-weight: 500; color: var(--text-light); text-transform: capitalize; }
+.progress-step.done span { color: var(--success); }
+.progress-step.active span { color: var(--forest); font-weight: 600; }
+.progress-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  min-width: 24px;
+  margin-top: -14px;
+}
+.progress-line.done { background: var(--success); }
+
+/* Items preview */
+.order-items-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.order-item-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--text);
+}
+.order-item-pill.muted { color: var(--text-muted); background: transparent; }
+
+/* Footer */
+.order-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.payment-method-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .order-card-header { flex-direction: column; gap: 12px; }
+}
